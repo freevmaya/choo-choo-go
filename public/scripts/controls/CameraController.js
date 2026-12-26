@@ -49,10 +49,10 @@ class CameraController extends BaseCameraController {
       
       switch(key) {
           case 'a':
-              this.angle -= Math.PI * 0.05;
+              this.targetAngle -= Math.PI * 0.05;
               break;
           case 'd':
-              this.angle += Math.PI * 0.05;
+              this.targetAngle += Math.PI * 0.05;
               break;
       }
     });
@@ -157,7 +157,7 @@ class CameraController extends BaseCameraController {
   startRotation(clientX) {
     this.isRotating = true;
     this.rotationStartX = clientX;
-    this.rotationStartAngle = this.angle;
+    this.rotationStartAngle = this.targetAngle;
     this.game.container.css('cursor', 'ew-resize');
   }
 
@@ -178,7 +178,7 @@ class CameraController extends BaseCameraController {
     
     const deltaX = clientX - this.rotationStartX;
     // Изменяем угол камеры (чем больше дельта, тем сильнее поворот)
-    this.angle = this.rotationStartAngle - deltaX * this.options.rotationSpeed;
+    this.targetAngle = this.rotationStartAngle - deltaX * this.options.rotationSpeed;
   }
 
   onMouseUp() {
@@ -210,7 +210,7 @@ class CameraController extends BaseCameraController {
         
         // Для вращения двумя пальцами - сохраняем центр между пальцами
         this.initialTouchAngle = this.getTouchAngle(touches);
-        this.initialRotateAngle = this.angle;
+        this.initialRotateAngle = this.targetAngle;
         
         // Сохраняем центр между пальцами в экранных координатах
         const centerPoint = this.getCenterPoint(touches);
@@ -277,7 +277,7 @@ class CameraController extends BaseCameraController {
             if (currentWorldPoint && this.rotationCenterWorld) {
               // Вычисляем смещение точки обзора, чтобы центр вращения оставался на месте
               // при изменении угла камеры
-              const angleDiff = newAngle - this.angle;
+              const angleDiff = newAngle - this.targetAngle;
               
               // Поворачиваем вектор от точки обзора к центру вращения
               const lookToCenter = new THREE.Vector2(
@@ -300,7 +300,7 @@ class CameraController extends BaseCameraController {
           }
         }
         
-        this.angle = newAngle;
+        this.targetAngle = newAngle;
         
         return;
       }
@@ -346,7 +346,7 @@ class CameraController extends BaseCameraController {
 
     const quaternion = new THREE.Quaternion().setFromAxisAngle(
         new THREE.Vector3(0, 1, 0),
-        this.angle
+        this.targetAngle
     );
 
     // Применяем поворот
@@ -448,11 +448,11 @@ class CameraController extends BaseCameraController {
   }
 
   setAngle(angle) {
-    this.angle = angle;
+    this.targetAngle = angle;
   }
 
   getAngle() {
-    return this.angle;
+    return this.targetAngle;
   }
   
   setPosition(x, y, z) {

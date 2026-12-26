@@ -73,10 +73,6 @@ class GSoundManager extends SoundManager {
       this.Play('fail-music');
     });
 
-    eventBus.on('pre-victory', () => {
-      this.Play('win-level', {volume: 0.4});
-    });
-
     this.game.gameState.on(GAME_STATE.PAUSED, () => {
       this.pause('phuf');
       this.pause('train-start');
@@ -147,6 +143,11 @@ class GSoundManager extends SoundManager {
     eventBus.on('spawn', () => {
       this.Play('show-up');
     });
+
+
+    eventBus.on('cell-rotate', () => {
+      this.Play('rotate');
+    });
   }
 
   loadAllSounds() {
@@ -154,6 +155,7 @@ class GSoundManager extends SoundManager {
     const sounds = [
         { id: 'fail-music', url: 'sounds/fail-music.mp3' },
         { id: 'win-level', url: 'sounds/win-level.mp3' },
+        { id: 'win-music', url: 'sounds/win-music.mp3' },
         { id: 'bg-music', url: 'sounds/track01.mp3' },
         { id: 'achiev', url: 'sounds/achiev.mp3' },
         { id: 'train-start', url: 'sounds/train-start.mp3' },
@@ -162,7 +164,8 @@ class GSoundManager extends SoundManager {
         { id: 'fork-change', url: 'sounds/fork-change.mp3' },
         { id: 'wrong', url: 'sounds/wrong.mp3' },
         { id: 'add-score', url: 'sounds/add-score.mp3' },
-        { id: 'show-up', url: 'sounds/show-up.mp3' }
+        { id: 'show-up', url: 'sounds/show-up.mp3' },
+        { id: 'rotate', url: 'sounds/rotate.mp3' }
     ];
     const promises = sounds.map(sound => this.loadSound(sound.id, sound.url));
     return Promise.allSettled(promises);

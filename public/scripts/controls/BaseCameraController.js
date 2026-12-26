@@ -27,7 +27,7 @@ class BaseCameraController {
 	    this.lookPoint = new THREE.Vector2();
 	    this.targetPoint = new THREE.Vector2();
 
-    	this.angle = Math.PI / 4; // Начальный угол камеры
+    	this.angle = this.targetAngle = Math.PI / 4; // Начальный угол камеры
     	this.enabled = true;
 
     	this.pointer = $(`<div class="train-pointer"><div><i class="bi bi-arrow-up-short"></i></div></div>`);
@@ -140,7 +140,10 @@ class BaseCameraController {
 
 		this.scaleFocus = 1;
 		this.targetFocus = this.calcTargetFocus();
-		this.angle = Math.PI / 4;
+		this.targetAngle = Math.PI / 4;
+		this.angle = -Math.PI / 4;
+
+		this.setFocus(this.targetFocus * 3);
 	}
   
 	resize(aspectRatio) {
@@ -217,6 +220,8 @@ class BaseCameraController {
 		this.camera.position.set(lookAt.x + camPos.x, lookAt.y + camPos.y, lookAt.z + camPos.z);
 		this.camera.lookAt(lookAt.x, lookAt.y, lookAt.z);
 		this.setFocus(this.camera.fov + (this.targetFocus - this.camera.fov) * dt * this.options.followSpeed);
+
+		this.angle = this.angle + (this.targetAngle - this.angle) * dt * this.options.followSpeed;
 	}
 
 	getScreenPosition(object,  targetDomElement = null) {

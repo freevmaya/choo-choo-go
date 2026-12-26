@@ -138,7 +138,7 @@ const GAME_SETTINGS = {
     WAGON_WEIGHT: 0.1,
 
     CELL_SIZE: 2.0,                 // Размер одной ячейки сетки в 3D пространстве
-    CAMERA_FOLLOW_SPEED: 5.0,       // Скорость следования камеры
+    CAMERA_FOLLOW_SPEED: 2.0,       // Скорость следования камеры
     MAX_UNDO_HISTORY: 10,           // Максимальная история для отмены действий
     ANIMATION_DURATION: 0.3,        // Длительность анимаций в секундах
     DEFAULT_WAGON_COUNT: 1,          // Количество вагонов по умолчанию
