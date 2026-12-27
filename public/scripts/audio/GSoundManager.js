@@ -155,7 +155,7 @@ class GSoundManager extends SoundManager {
     const sounds = [
         { id: 'fail-music', url: 'sounds/fail-music.mp3' },
         { id: 'win-level', url: 'sounds/win-level.mp3' },
-        { id: 'win-music', url: 'sounds/win-music.mp3' },
+        { id: 'win-music', url: 'sounds/win-music-new.mp3' },
         { id: 'bg-music', url: 'sounds/track01.mp3' },
         { id: 'achiev', url: 'sounds/achiev.mp3' },
         { id: 'train-start', url: 'sounds/train-start.mp3' },
